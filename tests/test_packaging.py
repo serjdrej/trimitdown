@@ -377,7 +377,7 @@ def test_office_formats_are_an_extra_pinned_exactly():
 
     The pin is a decision about output, like pdf-inspector's: anydoc is a young
     project and what every office document turns into is behaviour that was
-    measured against 0.2.4. A range would let a rebuild change it silently.
+    measured against the pinned release. A range would let a rebuild change it silently.
     Relaxing the pin to a range, dropping markdownify's floor, or moving either
     package into the base dependencies must fail this test.
     """

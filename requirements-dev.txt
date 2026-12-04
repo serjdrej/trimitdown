@@ -15,7 +15,7 @@ pyyaml
 # so a missing converter would be a red run, not a quiet one. The pin matches the
 # extra's; tests/test_packaging.py fails if the two drift apart. requirements.txt
 # still carries markitdown for the desktop and server code, which are closed.
-firecrawl-anydoc==0.2.4
+firecrawl-anydoc==0.2.5
 markdownify>=1.2
 olefile>=0.46
 # Fixture writers: the office tests build their DOCX and XLSX in the test rather
