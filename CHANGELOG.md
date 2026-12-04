@@ -12,6 +12,43 @@ release **refuses to build** when this file has no section for the requested
 version: before this file the description of the changes was typed in by hand
 and was lost once, together with a recreated draft.
 
+## 0.3.2
+
+### Что изменилось
+
+- **`firecrawl-anydoc` обновлён с `0.2.4` до `0.2.5`** (опция `office`). В новой версии обновлён
+  крейт `zip` (`8.6.0` → `9.5.1`), закрывающий пять уязвимостей в обработке ZIP-архивов (DOCX,
+  XLSX, PPTX и др.): `CVE-2026-115905` (critical), `CVE-2026-115907`, `CVE-2026-115908`,
+  `CVE-2026-115909` (high), `CVE-2026-115906` (moderate). Также исправлена потеря строки заголовка
+  таблицы в CSV/XLSX/ODS, когда ячейка в теле таблицы повторяет название столбца. Проверено на
+  Word-образцах (`12/12`), 20-файловом стенде (`19/19` побайтно) и 126 сопоставимых офисных
+  документах (`126/126` побайтно, без новых отказов).
+- **`pdf-inspector` обновлён с `1.25.2` до `1.27.2`.** Включены исправления upstream: сохранение
+  зачёркиваний `<s>` в правках и таблицах, корректное декодирование Windows TrueType-шрифтов без
+  `cmap`/ToUnicode (без `U+FFFD` в строках Word Arial), сохранение пробелов при кернинге и
+  декодирование имён и значений полей AcroForm как строк текста PDF. Проверено на 287 PDF (2 795
+  страниц): ноль изменений маршрутизации против `1.25.2`, `2 486/2 486` страниц `accept` побайтно
+  равны чистому `pdf-inspector 1.27.2`, все `124` страницы `substitute` подтверждены двумя
+  независимыми арбитрами, метрики на 200-документном бенчмарке без регрессий (`NID 0.9174`,
+  `TEDS 0.8001`, `MHS 0.7705`).
+
+### What changed
+
+- **`firecrawl-anydoc` raised from `0.2.4` to `0.2.5`** (`office` extra). Moves the bundled `zip`
+  crate from `8.6.0` to `9.5.1`, closing five advisories affecting ZIP-based formats (DOCX, XLSX,
+  PPTX, etc.): `CVE-2026-115905` (critical), `CVE-2026-115907`, `CVE-2026-115908`,
+  `CVE-2026-115909` (high), and `CVE-2026-115906` (moderate). Also keeps CSV/XLSX/ODS table
+  headers when a body cell repeats a column label. Re-measured on the Word fixtures (`12/12`), the
+  20-file benchmark (`19/19` byte-identical) and 126 comparable office documents (`126/126`
+  byte-identical, no new refusals).
+- **`pdf-inspector` raised from `1.25.2` to `1.27.2`.** Brings upstream fixes for strikethroughs
+  (`<s>`) in redlines and tables, Windows TrueType subsets without `cmap`/ToUnicode (eliminating
+  `U+FFFD` gaps in justified Word Arial lines), kerned word spaces, and AcroForm field names and
+  values decoded as PDF text strings. Re-measured across 287 PDFs (2,795 pages): zero routing
+  transitions against `1.25.2`, `2,486/2,486` `accept` pages byte-identical to bare
+  `pdf-inspector 1.27.2`, all `124` `substitute` pages verified against two independent arbiters,
+  and the 200-document benchmark unchanged (`NID 0.9174`, `TEDS 0.8001`, `MHS 0.7705`).
+
 ## 0.3.1
 
 ### Что изменилось
