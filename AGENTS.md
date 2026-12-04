@@ -60,7 +60,7 @@ same line for the review path.
   (`src/trimitdown/review_rule.md`) is English; the review *marks* it asks for
   are Russian by default (`--review-markers ru`), because the owner's skills and
   their quote checker read them — that is a chosen exception, not a precedent.
-- **pdf-inspector is pinned exactly** (`pdf-inspector==1.25.2`). The route keys
+- **pdf-inspector is pinned exactly** (`pdf-inspector==1.27.2`). The route keys
   on its reason identifiers, which upstream does not document. Raising the pin
   is its own commit, after the corpus measurements in `RELEASING.md`; the weekly
   `pdf-inspector-latest.yml` only says that a new version exists.

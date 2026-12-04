@@ -43,7 +43,7 @@ classifiers = [
 # FastAPI/uvicorn are NOT here: this is a CLI package, the web stack lives in
 # the "server" extra.
 dependencies = [
-    "pdf-inspector==1.25.2",
+    "pdf-inspector==1.27.2",
     # The independent decoder the per-page gate measures pdf-inspector against,
     # and the text a page falls back to. [crypto] because AES-encrypted files
     # otherwise raise DependencyError; cryptography used to arrive only
