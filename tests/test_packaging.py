@@ -430,3 +430,38 @@ def test_ci_installs_what_the_office_tests_need():
             f"{name}: dev pins {dev[name].specifier}, the extra declares {requirement.specifier}"
         )
     assert {"python-docx", "openpyxl"} <= set(dev)
+def test_hashed_locks_match_exact_engine_pins():
+    """The release and PyPI gates install from requirements-dev.lock with --no-deps.
+
+    If a pin raise updates pyproject.toml and requirements-dev.txt without
+    recompiling the hashed locks, CI on the PR tests the new engines while the
+    irreversible release and PyPI gates silently test the old ones. Checking
+    the lock files on disk (never the installed version, so the weekly canary
+    keeps working) fails immediately if either pin drifts out of sync.
+    """
+    from packaging.requirements import Requirement
+
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    pdf_pin = next(
+        Requirement(r) for r in project["project"]["dependencies"]
+        if Requirement(r).name == "pdf-inspector"
+    )
+    anydoc_pin = next(
+        Requirement(r) for r in project["project"]["optional-dependencies"]["office"]
+        if Requirement(r).name == "firecrawl-anydoc"
+    )
+    pdf_line = f"pdf-inspector{pdf_pin.specifier}"
+    anydoc_line = f"firecrawl-anydoc{anydoc_pin.specifier}"
+
+    def locked_specs(lock_name: str) -> set[str]:
+        return {
+            line.split()[0].rstrip("\\")
+            for line in (REPO_ROOT / lock_name).read_text(encoding="utf-8").splitlines()
+            if re.match(r"^[A-Za-z0-9][A-Za-z0-9_.-]*==", line)
+        }
+
+    dev_specs = locked_specs("requirements-dev.lock")
+    runtime_specs = locked_specs("requirements.lock")
+    assert pdf_line in dev_specs, f"requirements-dev.lock drifted from {pdf_line}"
+    assert anydoc_line in dev_specs, f"requirements-dev.lock drifted from {anydoc_line}"
+    assert pdf_line in runtime_specs, f"requirements.lock drifted from {pdf_line}"
